@@ -16,3 +16,14 @@ build/
 .mypy_cache/
 .pytest_cache/
 *.so
+.venv/
+venv/
+*.swp
+*.swo
+*~
+.env
+wandb/
+outputs/
+checkpoints/
+*.pt
+*.pth
