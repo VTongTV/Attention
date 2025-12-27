@@ -1,0 +1,6 @@
+torch>=2.0
+numpy
+sacrebleu
+sentencepiece
+tqdm
+matplotlib
