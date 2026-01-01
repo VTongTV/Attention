@@ -3,6 +3,12 @@ import torch
 from data.tokens import PAD
 
 
+def subsequent_mask(size):
+    attn_shape = (1, size, size)
+    mask = torch.triu(torch.ones(attn_shape), diagonal=1).type(torch.uint8)
+    return mask == 0
+
+
 def make_src_mask(src):
     return (src != PAD).unsqueeze(-2)
 
