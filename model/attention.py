@@ -16,7 +16,18 @@ def apply_padding_mask(scores, mask):
     return scores.masked_fill(mask == 0, float("-inf"))
 
 
-def scaled_dot_product_attention(query, key, value, mask=None, dropout=None):
+attention_weights = {}
+
+
+def get_attention_weights(name):
+    return attention_weights.get(name, None)
+
+
+def clear_attention_weights():
+    attention_weights.clear()
+
+
+def scaled_dot_product_attention(query, key, value, mask=None, dropout=None, name=None):
     d_k = query.size(-1)
     scores = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(d_k)
     if mask is not None:
@@ -24,4 +35,6 @@ def scaled_dot_product_attention(query, key, value, mask=None, dropout=None):
     p_attn = F.softmax(scores, dim=-1)
     if dropout is not None:
         p_attn = dropout(p_attn)
+    if name is not None:
+        attention_weights[name] = p_attn.detach()
     return torch.matmul(p_attn, value), p_attn
