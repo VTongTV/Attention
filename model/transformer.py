@@ -47,14 +47,19 @@ def make_model(
     attn = MultiHeadAttention(h, d_model)
     ff = PositionWiseFFN(d_model, d_ff, dropout)
     position = SinusoidalPositionalEncoding(d_model, dropout=dropout)
-    src_embed = nn.Sequential(TokenEmbedding(src_vocab, d_model), c(position))
-    tgt_embed = nn.Sequential(TokenEmbedding(tgt_vocab, d_model), c(position))
+    src_emb = TokenEmbedding(src_vocab, d_model)
+    tgt_emb = TokenEmbedding(tgt_vocab, d_model)
+    src_embed = nn.Sequential(src_emb, c(position))
+    tgt_embed = nn.Sequential(tgt_emb, c(position))
     encoder = Encoder(EncoderLayer(d_model, c(attn), c(ff), dropout), N)
     decoder = Decoder(
         DecoderLayer(d_model, c(attn), c(attn), c(ff), dropout), N
     )
     generator = Generator(d_model, tgt_vocab)
     model = Transformer(encoder, decoder, src_embed, tgt_embed, generator)
+    if src_vocab == tgt_vocab:
+        model.src_embed[0].lut.weight = model.tgt_embed[0].lut.weight
+        model.generator.proj.weight = model.tgt_embed[0].lut.weight
     for p in model.parameters():
         if p.dim() > 1:
             nn.init.xavier_uniform_(p)
