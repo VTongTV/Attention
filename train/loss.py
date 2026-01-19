@@ -21,6 +21,11 @@ class SimpleLossCompute:
         if self.optimizer is not None:
             loss.backward()
             self.optimizer.step()
-            self.scheduler.step()
+            if self.scheduler is not None:
+                self.scheduler.step()
             self.optimizer.zero_grad()
         return loss.item() * norm
+
+
+def per_token_loss(total_loss, ntokens):
+    return total_loss / max(ntokens, 1)
