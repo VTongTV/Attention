@@ -1,0 +1,21 @@
+{
+  "model": {
+    "d_model": 512,
+    "N": 6,
+    "h": 8,
+    "d_ff": 2048,
+    "P_drop": 0.1
+  },
+  "train": {
+    "warmup": 4000,
+    "eps_ls": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.98,
+    "batch_tokens": 25000
+  },
+  "eval": {
+    "beam_size": 4,
+    "alpha": 0.6
+  },
+  "vocab_size": 37000
+}
