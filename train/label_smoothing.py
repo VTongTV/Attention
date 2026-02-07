@@ -18,9 +18,7 @@ class LabelSmoothingLoss(nn.Module):
         true_dist.fill_(self.eps_ls / (self.vocab_size - 2))
         true_dist.scatter_(1, target.unsqueeze(1), self.confidence)
         true_dist[:, self.padding_idx] = 0
-        mask = (target == self.padding_idx)
-        if mask.dim() > 1:
-            mask = mask.unsqueeze(1).expand_as(true_dist)
+        mask = (target == self.padding_idx).unsqueeze(1)
         true_dist.masked_fill_(mask, 0)
         self.true_dist = true_dist
         return self.criterion(x, true_dist.clone().detach())
