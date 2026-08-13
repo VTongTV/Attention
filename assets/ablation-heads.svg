@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="abl-grad-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A0A2E"/>
+      <stop offset="100%" stop-color="#0D0520"/>
+    </linearGradient>
+    <filter id="abl-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#abl-grad-bg)"/>
+
+  <text x="640" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#FFA000" font-weight="bold">Ablation: Number of Attention Heads</text>
+  <text x="640" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#9E9E9E">Varying h while keeping total compute constant (Table 3, rows A) — base: h=8, d_k=d_v=64</text>
+
+  <!-- Plot area -->
+  <rect x="160" y="88" width="960" height="480" rx="4" fill="#0D0520" stroke="#311B92" stroke-width="1"/>
+
+  <!-- Y axis: BLEU score (24-26.5) -->
+  <text x="96" y="96" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#9E9E9E" text-anchor="end">BLEU</text>
+  <line x1="160" y1="120" x2="1120" y2="120" stroke="#311B92" stroke-width="0.5" stroke-opacity="0.5"/>
+  <text x="156" y="124" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E" text-anchor="end">26.5</text>
+  <line x1="160" y1="240" x2="1120" y2="240" stroke="#311B92" stroke-width="0.5" stroke-opacity="0.5"/>
+  <text x="156" y="244" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E" text-anchor="end">26.0</text>
+  <line x1="160" y1="360" x2="1120" y2="360" stroke="#311B92" stroke-width="0.5" stroke-opacity="0.5"/>
+  <text x="156" y="364" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E" text-anchor="end">25.5</text>
+  <line x1="160" y1="480" x2="1120" y2="480" stroke="#311B92" stroke-width="0.5" stroke-opacity="0.5"/>
+  <text x="156" y="484" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E" text-anchor="end">25.0</text>
+  <text x="156" y="572" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E" text-anchor="end">24.5</text>
+
+  <!-- PPL secondary axis label (right) -->
+  <text x="1136" y="96" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#9E9E9E">PPL</text>
+
+  <!-- ====== BARS: h=1, h=4, h=8, h=16, h=32 ====== -->
+  <!-- Each bar fills from bottom (accumulate) -->
+  <!-- BLEU values: h=1: 24.9, h=4: 25.5, h=8: 25.8, h=16: 25.8, h=32: 25.4 -->
+  <!-- Scale: 24.5 maps to y=560, 26.5 maps to y=80 -->
+  <!-- So 1 BLEU point = 240px. BLEU=24.9 → y=560-(24.9-24.5)*240=560-96=464 -->
+  <!-- BLEU=25.5 → y=560-240=320 -->
+  <!-- BLEU=25.8 → y=560-312=248 -->
+  <!-- BLEU=25.8 → y=248 (same) -->
+  <!-- BLEU=25.4 → y=560-216=344 -->
+
+  <!-- h=1 bar -->
+  <rect x="264" y="560" width="96" height="0" rx="4" fill="#D81B60">
+    <animate attributeName="height" from="0" to="96" dur="1s" begin="0.5s" fill="freeze"/>
+    <animate attributeName="y" from="560" to="464" dur="1s" begin="0.5s" fill="freeze"/>
+  </rect>
+  <text x="312" y="452" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#F48FB1" font-weight="bold" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="1.5s" fill="freeze"/>
+    24.9
+  </text>
+  <text x="312" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#E0E0E0" font-weight="bold">h=1</text>
+  <text x="312" y="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">d_k=512</text>
+
+  <!-- h=4 bar -->
+  <rect x="424" y="560" width="96" height="0" rx="4" fill="#00ACC1">
+    <animate attributeName="height" from="0" to="240" dur="1s" begin="1s" fill="freeze"/>
+    <animate attributeName="y" from="560" to="320" dur="1s" begin="1s" fill="freeze"/>
+  </rect>
+  <text x="472" y="308" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#4DD0E1" font-weight="bold" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="2s" fill="freeze"/>
+    25.5
+  </text>
+  <text x="472" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#E0E0E0" font-weight="bold">h=4</text>
+  <text x="472" y="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">d_k=128</text>
+
+  <!-- h=8 bar (BASE — highlighted with glow) -->
+  <rect x="584" y="560" width="96" height="0" rx="4" fill="#FFA000" filter="url(#abl-glow)">
+    <animate attributeName="height" from="0" to="312" dur="1s" begin="1.5s" fill="freeze"/>
+    <animate attributeName="y" from="560" to="248" dur="1s" begin="1.5s" fill="freeze"/>
+  </rect>
+  <text x="632" y="236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#FFA000" font-weight="bold" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="2.5s" fill="freeze"/>
+    25.8 ★
+  </text>
+  <text x="632" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#FFA000" font-weight="bold">h=8</text>
+  <text x="632" y="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#FFA000">BASE</text>
+
+  <!-- h=16 bar -->
+  <rect x="744" y="560" width="96" height="0" rx="4" fill="#43A047">
+    <animate attributeName="height" from="0" to="312" dur="1s" begin="2s" fill="freeze"/>
+    <animate attributeName="y" from="560" to="248" dur="1s" begin="2s" fill="freeze"/>
+  </rect>
+  <text x="792" y="236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#A5D6A7" font-weight="bold" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="3s" fill="freeze"/>
+    25.8
+  </text>
+  <text x="792" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#E0E0E0" font-weight="bold">h=16</text>
+  <text x="792" y="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">d_k=32</text>
+
+  <!-- h=32 bar -->
+  <rect x="904" y="560" width="96" height="0" rx="4" fill="#7B1FA2">
+    <animate attributeName="height" from="0" to="216" dur="1s" begin="2.5s" fill="freeze"/>
+    <animate attributeName="y" from="560" to="344" dur="1s" begin="2.5s" fill="freeze"/>
+  </rect>
+  <text x="952" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#CE93D8" font-weight="bold" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="3.5s" fill="freeze"/>
+    25.4
+  </text>
+  <text x="952" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#E0E0E0" font-weight="bold">h=32</text>
+  <text x="952" y="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">d_k=16</text>
+
+  <!-- PPL line overlay -->
+  <!-- PPL values: h=1: 5.29, h=4: 5.00, h=8: 4.92, h=16: 4.91, h=32: 5.01 -->
+  <!-- Inverted: lower PPL = better. Show as dots with connecting line -->
+  <!-- Scale PPL 4.5-5.5 to y 120-560, so 1 PPL = 440px -->
+  <!-- h=1: PPL=5.29 → y=120+(5.29-4.5)*440 = 120+348=468 -->
+  <!-- h=4: PPL=5.00 → y=120+220=340 -->
+  <!-- h=8: PPL=4.92 → y=120+185=305 -->
+  <!-- h=16: PPL=4.91 → y=120+180=300 -->
+  <!-- h=32: PPL=5.01 → y=120+224=344 -->
+
+  <polyline points="312,468 472,340 632,305 792,300 952,344" stroke="#9E9E9E" stroke-width="1.5" fill="none" stroke-dasharray="640" stroke-dashoffset="640">
+    <animate attributeName="stroke-dashoffset" from="640" to="0" dur="2s" begin="3s" fill="freeze"/>
+  </polyline>
+
+  <circle cx="312" cy="468" r="4" fill="#9E9E9E" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="3.5s" fill="freeze"/>
+  </circle>
+  <circle cx="472" cy="340" r="4" fill="#9E9E9E" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="3.7s" fill="freeze"/>
+  </circle>
+  <circle cx="632" cy="305" r="4" fill="#9E9E9E" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="3.9s" fill="freeze"/>
+  </circle>
+  <circle cx="792" cy="300" r="4" fill="#9E9E9E" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="4.1s" fill="freeze"/>
+  </circle>
+  <circle cx="952" cy="344" r="4" fill="#9E9E9E" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="4.3s" fill="freeze"/>
+  </circle>
+
+  <!-- PPL labels -->
+  <text x="296" y="464" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E" text-anchor="end">5.29</text>
+  <text x="456" y="336" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E" text-anchor="end">5.00</text>
+  <text x="616" y="301" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E" text-anchor="end">4.92</text>
+  <text x="776" y="296" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E" text-anchor="end">4.91</text>
+  <text x="936" y="340" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E" text-anchor="end">5.01</text>
+
+  <!-- Takeaway -->
+  <rect x="160" y="624" width="960" height="56" rx="8" fill="#1A0A2E" stroke="#311B92" stroke-width="1"/>
+  <text x="640" y="648" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#FFA000" font-weight="bold">Single-head (h=1) is 0.9 BLEU worse. Quality drops with too many heads (h=32). h=8 and h=16 are near-identical.</text>
+  <text x="640" y="668" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">Bars: BLEU (dev, newstest2013) — Line: PPL — All at constant total compute cost (Table 3, Vaswani et al.)</text>
+
+  <!-- Legend -->
+  <rect x="48" y="688" width="1184" height="20" rx="4" fill="#1A0A2E" stroke="#311B92" stroke-width="1"/>
+  <rect x="64" y="692" width="12" height="12" rx="2" fill="#FFA000"/>
+  <text x="82" y="702" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#E0E0E0">Base (h=8)</text>
+  <circle cx="196" cy="698" r="3" fill="#9E9E9E"/>
+  <line x1="184" y1="698" x2="208" y2="698" stroke="#9E9E9E" stroke-width="1"/>
+  <text x="214" y="702" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#E0E0E0">PPL trend</text>
+  <text x="304" y="702" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">★ = base model config</text>
+</svg>

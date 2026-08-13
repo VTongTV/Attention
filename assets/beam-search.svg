@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="beam-grad-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A0A2E"/>
+      <stop offset="100%" stop-color="#0D0520"/>
+    </linearGradient>
+    <filter id="beam-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="beam-glow-sm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#beam-grad-bg)"/>
+
+  <text x="640" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#FFA000" font-weight="bold">Beam Search Decoding</text>
+  <text x="640" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#9E9E9E">Candidates expand, losers fade, survivors advance — beam_size=4, length_penalty α=0.6</text>
+
+  <!-- ====== STEP COLUMNS ====== -->
+  <text x="200" y="100" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9E9E9E" font-weight="bold">Step 1</text>
+  <text x="440" y="100" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9E9E9E" font-weight="bold">Step 2</text>
+  <text x="680" y="100" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9E9E9E" font-weight="bold">Step 3</text>
+  <text x="920" y="100" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9E9E9E" font-weight="bold">Step 4</text>
+  <text x="1100" y="100" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9E9E9E" font-weight="bold">Output</text>
+
+  <!-- ====== STEP 1: Start token → 4 candidates ====== -->
+  <circle cx="200" cy="336" r="16" fill="#FFA000" filter="url(#beam-glow)"/>
+  <text x="200" y="340" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A" font-weight="bold">SOS</text>
+
+  <!-- 4 candidates from SOS -->
+  <line x1="216" y1="336" x2="420" y2="200" stroke="#FFA000" stroke-width="2" stroke-dasharray="204" stroke-dashoffset="204">
+    <animate attributeName="stroke-dashoffset" from="204" to="0" dur="1s" begin="0.5s" fill="freeze"/>
+  </line>
+  <line x1="216" y1="336" x2="420" y2="296" stroke="#FFA000" stroke-width="2" stroke-dasharray="204" stroke-dashoffset="204">
+    <animate attributeName="stroke-dashoffset" from="204" to="0" dur="1s" begin="0.6s" fill="freeze"/>
+  </line>
+  <line x1="216" y1="336" x2="420" y2="392" stroke="#FFA000" stroke-width="1.5" stroke-dasharray="204" stroke-dashoffset="204">
+    <animate attributeName="stroke-dashoffset" from="204" to="0" dur="1s" begin="0.7s" fill="freeze"/>
+  </line>
+  <line x1="216" y1="336" x2="420" y2="488" stroke="#FFA000" stroke-width="1.5" stroke-dasharray="204" stroke-dashoffset="204">
+    <animate attributeName="stroke-dashoffset" from="204" to="0" dur="1s" begin="0.8s" fill="freeze"/>
+  </line>
+
+  <!-- ====== STEP 2: 4 candidates (2 survive, 2 fade) ====== -->
+  <!-- Survivors (bright, large) -->
+  <circle cx="440" cy="200" r="14" fill="#FFA000" filter="url(#beam-glow)">
+    <animate attributeName="r" from="0" to="14" dur="0.5s" begin="1.5s" fill="freeze"/>
+  </circle>
+  <text x="440" y="204" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">die</text>
+
+  <circle cx="440" cy="296" r="14" fill="#FFA000" filter="url(#beam-glow)">
+    <animate attributeName="r" from="0" to="14" dur="0.5s" begin="1.6s" fill="freeze"/>
+  </circle>
+  <text x="440" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">das</text>
+
+  <!-- Losers (fade + shrink) -->
+  <circle cx="440" cy="392" r="10" fill="#4A148C" filter="url(#beam-glow-sm)">
+    <animate attributeName="r" from="14" to="10" dur="0.8s" begin="2s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0.3" dur="0.8s" begin="2s" fill="freeze"/>
+  </circle>
+  <text x="440" y="396" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">ein</text>
+
+  <circle cx="440" cy="488" r="10" fill="#4A148C" filter="url(#beam-glow-sm)">
+    <animate attributeName="r" from="14" to="10" dur="0.8s" begin="2.1s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0.3" dur="0.8s" begin="2.1s" fill="freeze"/>
+  </circle>
+  <text x="440" y="492" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">und</text>
+
+  <!-- Cross-out marks on losers -->
+  <line x1="428" y1="380" x2="452" y2="404" stroke="#D81B60" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" from="0" to="0.8" dur="0.3s" begin="2.3s" fill="freeze"/>
+  </line>
+  <line x1="428" y1="476" x2="452" y2="500" stroke="#D81B60" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" from="0" to="0.8" dur="0.3s" begin="2.4s" fill="freeze"/>
+  </line>
+
+  <!-- ====== STEP 2→3: Survivors expand ====== -->
+  <line x1="454" y1="200" x2="660" y2="168" stroke="#FFA000" stroke-width="2" stroke-dasharray="210" stroke-dashoffset="210">
+    <animate attributeName="stroke-dashoffset" from="210" to="0" dur="1s" begin="3s" fill="freeze"/>
+  </line>
+  <line x1="454" y1="200" x2="660" y2="248" stroke="#FFA000" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200">
+    <animate attributeName="stroke-dashoffset" from="200" to="0" dur="1s" begin="3.1s" fill="freeze"/>
+  </line>
+  <line x1="454" y1="296" x2="660" y2="328" stroke="#FFA000" stroke-width="2" stroke-dasharray="210" stroke-dashoffset="210">
+    <animate attributeName="stroke-dashoffset" from="210" to="0" dur="1s" begin="3.2s" fill="freeze"/>
+  </line>
+  <line x1="454" y1="296" x2="660" y2="408" stroke="#4A148C" stroke-width="1" stroke-dasharray="200" stroke-dashoffset="200" opacity="0.4">
+    <animate attributeName="stroke-dashoffset" from="200" to="0" dur="1s" begin="3.3s" fill="freeze"/>
+  </line>
+
+  <!-- ====== STEP 3: 4 candidates (2 survive, 2 fade) ====== -->
+  <circle cx="680" cy="168" r="14" fill="#FFA000" filter="url(#beam-glow)">
+    <animate attributeName="r" from="0" to="14" dur="0.5s" begin="4s" fill="freeze"/>
+  </circle>
+  <text x="680" y="172" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">die</text>
+
+  <circle cx="680" cy="248" r="14" fill="#FFA000" filter="url(#beam-glow)">
+    <animate attributeName="r" from="0" to="14" dur="0.5s" begin="4.1s" fill="freeze"/>
+  </circle>
+  <text x="680" y="252" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">der</text>
+
+  <circle cx="680" cy="328" r="10" fill="#4A148C" filter="url(#beam-glow-sm)">
+    <animate attributeName="r" from="14" to="10" dur="0.8s" begin="4.5s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0.3" dur="0.8s" begin="4.5s" fill="freeze"/>
+  </circle>
+  <text x="680" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">das</text>
+
+  <circle cx="680" cy="408" r="10" fill="#4A148C" filter="url(#beam-glow-sm)">
+    <animate attributeName="r" from="14" to="10" dur="0.8s" begin="4.6s" fill="freeze"/>
+    <animate attributeName="opacity" from="1" to="0.3" dur="0.8s" begin="4.6s" fill="freeze"/>
+  </circle>
+  <text x="680" y="412" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">dem</text>
+
+  <line x1="668" y1="316" x2="692" y2="340" stroke="#D81B60" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" from="0" to="0.8" dur="0.3s" begin="4.8s" fill="freeze"/>
+  </line>
+  <line x1="668" y1="396" x2="692" y2="420" stroke="#D81B60" stroke-width="2" opacity="0">
+    <animate attributeName="opacity" from="0" to="0.8" dur="0.3s" begin="4.9s" fill="freeze"/>
+  </line>
+
+  <!-- ====== STEP 3→4 ====== -->
+  <line x1="694" y1="168" x2="900" y2="184" stroke="#FFA000" stroke-width="2" stroke-dasharray="210" stroke-dashoffset="210">
+    <animate attributeName="stroke-dashoffset" from="210" to="0" dur="1s" begin="5.5s" fill="freeze"/>
+  </line>
+  <line x1="694" y1="248" x2="900" y2="264" stroke="#FFA000" stroke-width="2" stroke-dasharray="210" stroke-dashoffset="210">
+    <animate attributeName="stroke-dashoffset" from="210" to="0" dur="1s" begin="5.6s" fill="freeze"/>
+  </line>
+
+  <!-- ====== STEP 4: 2 survivors ====== -->
+  <circle cx="920" cy="184" r="14" fill="#FFA000" filter="url(#beam-glow)">
+    <animate attributeName="r" from="0" to="14" dur="0.5s" begin="6.5s" fill="freeze"/>
+  </circle>
+  <text x="920" y="188" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">ist</text>
+
+  <circle cx="920" cy="264" r="14" fill="#FFA000" filter="url(#beam-glow)">
+    <animate attributeName="r" from="0" to="14" dur="0.5s" begin="6.6s" fill="freeze"/>
+  </circle>
+  <text x="920" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">war</text>
+
+  <!-- ====== FINAL: Best hypothesis ====== -->
+  <line x1="934" y1="184" x2="1080" y2="220" stroke="#FFA000" stroke-width="3" stroke-dasharray="150" stroke-dashoffset="150">
+    <animate attributeName="stroke-dashoffset" from="150" to="0" dur="1s" begin="7.5s" fill="freeze"/>
+  </line>
+
+  <circle cx="1100" cy="224" r="20" fill="#FFA000" filter="url(#beam-glow)">
+    <animate attributeName="r" from="0" to="20" dur="0.5s" begin="8s" fill="freeze"/>
+  </circle>
+  <text x="1100" y="220" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A" font-weight="bold">die</text>
+  <text x="1100" y="234" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A">ist</text>
+
+  <!-- Score annotations -->
+  <text x="440" y="172" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">-0.12</text>
+  <text x="440" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">-0.34</text>
+  <text x="680" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">-0.31</text>
+  <text x="680" y="220" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">-0.58</text>
+
+  <!-- Length penalty box -->
+  <rect x="80" y="560" width="360" height="64" rx="8" fill="#1A0A2E" stroke="#311B92" stroke-width="1"/>
+  <text x="96" y="584" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#CE93D8" font-weight="bold">Length Penalty</text>
+  <text x="96" y="602" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">lp(len) = ((5 + len) ^ α) / ((5 + 1) ^ α)</text>
+  <text x="96" y="618" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">α = 0.6 (translation), 0.3 (parsing)</text>
+
+  <!-- Beam params box -->
+  <rect x="480" y="560" width="360" height="64" rx="8" fill="#1A0A2E" stroke="#311B92" stroke-width="1"/>
+  <text x="496" y="584" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#CE93D8" font-weight="bold">Beam Parameters</text>
+  <text x="496" y="602" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">beam_size = 4 (translation), 21 (parsing)</text>
+  <text x="496" y="618" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">max_len = input_len + 50</text>
+
+  <!-- Legend -->
+  <rect x="880" y="560" width="280" height="64" rx="8" fill="#1A0A2E" stroke="#311B92" stroke-width="1"/>
+  <circle cx="904" cy="580" r="8" fill="#FFA000"/>
+  <text x="920" y="584" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#E0E0E0">Survivor (top-k)</text>
+  <circle cx="904" cy="608" r="6" fill="#4A148C" opacity="0.3"/>
+  <text x="920" y="612" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#E0E0E0">Eliminated candidate</text>
+</svg>

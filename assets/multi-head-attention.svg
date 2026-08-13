@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="mha-grad-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A0A2E"/>
+      <stop offset="100%" stop-color="#0D0520"/>
+    </linearGradient>
+    <filter id="mha-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="mha-glow-sm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#mha-grad-bg)"/>
+
+  <text x="640" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#FFA000" font-weight="bold">Multi-Head Attention</text>
+  <text x="640" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#9E9E9E">One input fans out to h=8 heads, each attends independently, then fans back in</text>
+
+  <!-- ====== LEFT: Input Q K V ====== -->
+  <circle cx="160" cy="240" r="28" fill="#00ACC1" filter="url(#mha-glow)"/>
+  <text x="160" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="bold">Q</text>
+  <text x="160" y="280" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#4DD0E1">[seq, 512]</text>
+
+  <circle cx="160" cy="360" r="28" fill="#D81B60" filter="url(#mha-glow)"/>
+  <text x="160" y="364" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="bold">K</text>
+  <text x="160" y="400" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#F48FB1">[seq, 512]</text>
+
+  <circle cx="160" cy="480" r="28" fill="#43A047" filter="url(#mha-glow)"/>
+  <text x="160" y="484" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" font-weight="bold">V</text>
+  <text x="160" y="520" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#A5D6A7">[seq, 512]</text>
+
+  <!-- ====== FAN-OUT: Q K V → 8 heads ====== -->
+  <!-- 8 head positions in a vertical column at x=480 -->
+  <!-- Head y positions: 104, 168, 232, 296, 360, 424, 488, 552 -->
+
+  <!-- Q fan-out lines (teal) — these DRAW ON -->
+  <line x1="188" y1="240" x2="456" y2="104" stroke="#00ACC1" stroke-width="2" stroke-dasharray="340" stroke-dashoffset="340" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="340" to="0" dur="1.5s" begin="0.5s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="240" x2="456" y2="168" stroke="#00ACC1" stroke-width="2" stroke-dasharray="310" stroke-dashoffset="310" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="310" to="0" dur="1.5s" begin="0.6s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="240" x2="456" y2="232" stroke="#00ACC1" stroke-width="2" stroke-dasharray="290" stroke-dashoffset="290" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="290" to="0" dur="1.5s" begin="0.7s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="240" x2="456" y2="296" stroke="#00ACC1" stroke-width="2" stroke-dasharray="280" stroke-dashoffset="280" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="280" to="0" dur="1.5s" begin="0.8s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="240" x2="456" y2="360" stroke="#00ACC1" stroke-width="2" stroke-dasharray="280" stroke-dashoffset="280" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="280" to="0" dur="1.5s" begin="0.9s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="240" x2="456" y2="424" stroke="#00ACC1" stroke-width="2" stroke-dasharray="290" stroke-dashoffset="290" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="290" to="0" dur="1.5s" begin="1.0s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="240" x2="456" y2="488" stroke="#00ACC1" stroke-width="2" stroke-dasharray="310" stroke-dashoffset="310" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="310" to="0" dur="1.5s" begin="1.1s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="240" x2="456" y2="552" stroke="#00ACC1" stroke-width="2" stroke-dasharray="340" stroke-dashoffset="340" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="340" to="0" dur="1.5s" begin="1.2s" fill="freeze"/>
+  </line>
+
+  <!-- K fan-out lines (pink, behind Q) -->
+  <line x1="188" y1="360" x2="456" y2="104" stroke="#D81B60" stroke-width="1.5" stroke-dasharray="320" stroke-dashoffset="320" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="320" to="0" dur="1.5s" begin="0.55s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="360" x2="456" y2="168" stroke="#D81B60" stroke-width="1.5" stroke-dasharray="300" stroke-dashoffset="300" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="300" to="0" dur="1.5s" begin="0.65s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="360" x2="456" y2="232" stroke="#D81B60" stroke-width="1.5" stroke-dasharray="280" stroke-dashoffset="280" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="280" to="0" dur="1.5s" begin="0.75s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="360" x2="456" y2="296" stroke="#D81B60" stroke-width="1.5" stroke-dasharray="270" stroke-dashoffset="270" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="270" to="0" dur="1.5s" begin="0.85s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="360" x2="456" y2="360" stroke="#D81B60" stroke-width="1.5" stroke-dasharray="270" stroke-dashoffset="270" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="270" to="0" dur="1.5s" begin="0.95s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="360" x2="456" y2="424" stroke="#D81B60" stroke-width="1.5" stroke-dasharray="280" stroke-dashoffset="280" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="280" to="0" dur="1.5s" begin="1.05s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="360" x2="456" y2="488" stroke="#D81B60" stroke-width="1.5" stroke-dasharray="300" stroke-dashoffset="300" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="300" to="0" dur="1.5s" begin="1.15s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="360" x2="456" y2="552" stroke="#D81B60" stroke-width="1.5" stroke-dasharray="320" stroke-dashoffset="320" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="320" to="0" dur="1.5s" begin="1.25s" fill="freeze"/>
+  </line>
+
+  <!-- V fan-out lines (green, behind both) -->
+  <line x1="188" y1="480" x2="456" y2="104" stroke="#43A047" stroke-width="1" stroke-dasharray="320" stroke-dashoffset="320" opacity="0.35">
+    <animate attributeName="stroke-dashoffset" from="320" to="0" dur="1.5s" begin="0.6s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="480" x2="456" y2="168" stroke="#43A047" stroke-width="1" stroke-dasharray="300" stroke-dashoffset="300" opacity="0.35">
+    <animate attributeName="stroke-dashoffset" from="300" to="0" dur="1.5s" begin="0.7s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="480" x2="456" y2="232" stroke="#43A047" stroke-width="1" stroke-dasharray="280" stroke-dashoffset="280" opacity="0.35">
+    <animate attributeName="stroke-dashoffset" from="280" to="0" dur="1.5s" begin="0.8s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="480" x2="456" y2="296" stroke="#43A047" stroke-width="1" stroke-dasharray="270" stroke-dashoffset="270" opacity="0.35">
+    <animate attributeName="stroke-dashoffset" from="270" to="0" dur="1.5s" begin="0.9s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="480" x2="456" y2="360" stroke="#43A047" stroke-width="1" stroke-dasharray="270" stroke-dashoffset="270" opacity="0.35">
+    <animate attributeName="stroke-dashoffset" from="270" to="0" dur="1.5s" begin="1.0s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="480" x2="456" y2="424" stroke="#43A047" stroke-width="1" stroke-dasharray="280" stroke-dashoffset="280" opacity="0.35">
+    <animate attributeName="stroke-dashoffset" from="280" to="0" dur="1.5s" begin="1.1s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="480" x2="456" y2="488" stroke="#43A047" stroke-width="1" stroke-dasharray="300" stroke-dashoffset="300" opacity="0.35">
+    <animate attributeName="stroke-dashoffset" from="300" to="0" dur="1.5s" begin="1.2s" fill="freeze"/>
+  </line>
+  <line x1="188" y1="480" x2="456" y2="552" stroke="#43A047" stroke-width="1" stroke-dasharray="320" stroke-dashoffset="320" opacity="0.35">
+    <animate attributeName="stroke-dashoffset" from="320" to="0" dur="1.5s" begin="1.3s" fill="freeze"/>
+  </line>
+
+  <!-- ====== 8 HEAD NODES ====== -->
+  <circle cx="480" cy="104" r="18" fill="#1A0A2E" stroke="#FFA000" stroke-width="2" filter="url(#mha-glow-sm)"/>
+  <text x="480" y="108" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FFA000">1</text>
+
+  <circle cx="480" cy="168" r="18" fill="#1A0A2E" stroke="#FF8F00" stroke-width="2" filter="url(#mha-glow-sm)"/>
+  <text x="480" y="172" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FF8F00">2</text>
+
+  <circle cx="480" cy="232" r="18" fill="#1A0A2E" stroke="#D81B60" stroke-width="2" filter="url(#mha-glow-sm)"/>
+  <text x="480" y="236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#F48FB1">3</text>
+
+  <circle cx="480" cy="296" r="18" fill="#1A0A2E" stroke="#00ACC1" stroke-width="2" filter="url(#mha-glow-sm)"/>
+  <text x="480" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#4DD0E1">4</text>
+
+  <circle cx="480" cy="360" r="18" fill="#1A0A2E" stroke="#43A047" stroke-width="2" filter="url(#mha-glow-sm)"/>
+  <text x="480" y="364" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#A5D6A7">5</text>
+
+  <circle cx="480" cy="424" r="18" fill="#1A0A2E" stroke="#7B1FA2" stroke-width="2" filter="url(#mha-glow-sm)"/>
+  <text x="480" y="428" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#CE93D8">6</text>
+
+  <circle cx="480" cy="488" r="18" fill="#1A0A2E" stroke="#311B92" stroke-width="2" filter="url(#mha-glow-sm)"/>
+  <text x="480" y="492" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9FA8DA">7</text>
+
+  <circle cx="480" cy="552" r="18" fill="#1A0A2E" stroke="#00838F" stroke-width="2" filter="url(#mha-glow-sm)"/>
+  <text x="480" y="556" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#4DD0E1">8</text>
+
+  <!-- Label: "d_k=d_v=64" at mid-height -->
+  <text x="336" y="328" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E" font-style="italic">d_k = d_v = 64</text>
+
+  <!-- ====== FAN-IN: 8 heads → Concat ====== -->
+  <circle cx="720" cy="328" r="32" fill="#1A0A2E" stroke="#FFA000" stroke-width="2.5" filter="url(#mha-glow)"/>
+  <text x="720" y="324" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#FFA000" font-weight="bold">Concat</text>
+  <text x="720" y="340" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#9E9E9E">[512]</text>
+
+  <line x1="498" y1="104" x2="696" y2="312" stroke="#FFA000" stroke-width="2" stroke-dasharray="260" stroke-dashoffset="260">
+    <animate attributeName="stroke-dashoffset" from="260" to="0" dur="1.5s" begin="3s" fill="freeze"/>
+  </line>
+  <line x1="498" y1="168" x2="696" y2="316" stroke="#FF8F00" stroke-width="2" stroke-dasharray="240" stroke-dashoffset="240">
+    <animate attributeName="stroke-dashoffset" from="240" to="0" dur="1.5s" begin="3.1s" fill="freeze"/>
+  </line>
+  <line x1="498" y1="232" x2="696" y2="320" stroke="#D81B60" stroke-width="2" stroke-dasharray="220" stroke-dashoffset="220">
+    <animate attributeName="stroke-dashoffset" from="220" to="0" dur="1.5s" begin="3.2s" fill="freeze"/>
+  </line>
+  <line x1="498" y1="296" x2="696" y2="324" stroke="#00ACC1" stroke-width="2" stroke-dasharray="210" stroke-dashoffset="210">
+    <animate attributeName="stroke-dashoffset" from="210" to="0" dur="1.5s" begin="3.3s" fill="freeze"/>
+  </line>
+  <line x1="498" y1="360" x2="696" y2="332" stroke="#43A047" stroke-width="2" stroke-dasharray="210" stroke-dashoffset="210">
+    <animate attributeName="stroke-dashoffset" from="210" to="0" dur="1.5s" begin="3.4s" fill="freeze"/>
+  </line>
+  <line x1="498" y1="424" x2="696" y2="336" stroke="#7B1FA2" stroke-width="2" stroke-dasharray="220" stroke-dashoffset="220">
+    <animate attributeName="stroke-dashoffset" from="220" to="0" dur="1.5s" begin="3.5s" fill="freeze"/>
+  </line>
+  <line x1="498" y1="488" x2="696" y2="340" stroke="#311B92" stroke-width="2" stroke-dasharray="240" stroke-dashoffset="240">
+    <animate attributeName="stroke-dashoffset" from="240" to="0" dur="1.5s" begin="3.6s" fill="freeze"/>
+  </line>
+  <line x1="498" y1="552" x2="696" y2="344" stroke="#00838F" stroke-width="2" stroke-dasharray="260" stroke-dashoffset="260">
+    <animate attributeName="stroke-dashoffset" from="260" to="0" dur="1.5s" begin="3.7s" fill="freeze"/>
+  </line>
+
+  <!-- ====== Wᴼ PROJECTION ====== -->
+  <circle cx="848" cy="328" r="24" fill="#311B92" stroke="#FFA000" stroke-width="1.5" filter="url(#mha-glow-sm)"/>
+  <text x="848" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#FFA000" font-weight="bold">Wᴼ</text>
+
+  <line x1="752" y1="328" x2="824" y2="328" stroke="#FFA000" stroke-width="2" stroke-dasharray="72" stroke-dashoffset="72">
+    <animate attributeName="stroke-dashoffset" from="72" to="0" dur="0.8s" begin="4.5s" fill="freeze"/>
+  </line>
+
+  <!-- ====== OUTPUT ====== -->
+  <circle cx="976" cy="328" r="28" fill="#00ACC1" filter="url(#mha-glow)"/>
+  <text x="976" y="324" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#FFFFFF" font-weight="bold">Output</text>
+  <text x="976" y="340" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#E0E0E0">[seq, 512]</text>
+
+  <line x1="872" y1="328" x2="948" y2="328" stroke="#FFA000" stroke-width="2" stroke-dasharray="76" stroke-dashoffset="76">
+    <animate attributeName="stroke-dashoffset" from="76" to="0" dur="0.8s" begin="5s" fill="freeze"/>
+  </line>
+
+  <!-- ====== FORMULA ====== -->
+  <rect x="560" y="588" width="680" height="48" rx="8" fill="#1A0A2E" stroke="#00ACC1" stroke-width="1"/>
+  <text x="900" y="610" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#4DD0E1">Attention(Q,K,V) = softmax(QKᵀ / √d_k) V</text>
+  <text x="900" y="628" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">MultiHead(Q,K,V) = Concat(head₁,...,head₈) Wᴼ — total cost ≈ single-head with full d_model</text>
+
+  <!-- ====== PARAMS ====== -->
+  <rect x="80" y="588" width="440" height="88" rx="8" fill="#1A0A2E" stroke="#4A148C" stroke-width="1"/>
+  <text x="96" y="612" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#CE93D8" font-weight="bold">Parameters</text>
+  <text x="96" y="632" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">h = 8 (base), 16 (big) | d_k = d_v = d_model / h = 64</text>
+  <text x="96" y="650" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">Wᴼ ∈ ℝ^(512 × 512) | Causal mask in decoder self-attn</text>
+  <text x="96" y="668" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FFA000">Reduced dim per head keeps total compute ≈ same</text>
+
+  <!-- Legend -->
+  <rect x="48" y="688" width="1184" height="20" rx="4" fill="#1A0A2E" stroke="#4A148C" stroke-width="1"/>
+  <line x1="64" y1="698" x2="96" y2="698" stroke="#00ACC1" stroke-width="2"/>
+  <text x="104" y="702" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#E0E0E0">Query</text>
+  <line x1="160" y1="698" x2="192" y2="698" stroke="#D81B60" stroke-width="1.5"/>
+  <text x="200" y="702" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#E0E0E0">Key</text>
+  <line x1="240" y1="698" x2="272" y2="698" stroke="#43A047" stroke-width="1"/>
+  <text x="280" y="702" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#E0E0E0">Value</text>
+  <circle cx="348" cy="698" r="6" fill="#1A0A2E" stroke="#FFA000" stroke-width="1.5"/>
+  <text x="360" y="702" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#E0E0E0">Attention head</text>
+  <text x="480" y="702" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">Fan-out: one input splits to h heads | Fan-in: h heads merge to one output</text>
+</svg>

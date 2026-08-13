@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="tdf-grad-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A0A2E"/>
+      <stop offset="100%" stop-color="#0D0520"/>
+    </linearGradient>
+    <linearGradient id="tdf-grad-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFA000" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#FF6F00" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="tdf-grad-purple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7B1FA2" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#4A148C" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="tdf-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tdf-glow-sm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#tdf-grad-bg)"/>
+
+  <!-- Title -->
+  <text x="640" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#FFA000" font-weight="bold">Transformer Data Flow</text>
+  <text x="640" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#9E9E9E">A token travels through 6 encoder layers, crosses to the decoder, and becomes a prediction</text>
+
+  <!-- ====== ENCODER REGION (left world — warm amber) ====== -->
+  <rect x="64" y="88" width="432" height="536" rx="12" fill="url(#tdf-grad-amber)" stroke="#FFA000" stroke-width="1" stroke-opacity="0.3"/>
+  <text x="280" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#FFB74D" font-weight="bold">Encoder</text>
+  <text x="280" y="126" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">N=6 identical layers</text>
+
+  <!-- 6 encoder archways — semicircular arches the orb passes through -->
+  <path d="M120 180 Q200 140 280 180" stroke="#FFA000" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M120 260 Q200 220 280 260" stroke="#FFA000" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M120 340 Q200 300 280 340" stroke="#FFA000" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M120 420 Q200 380 280 420" stroke="#FFA000" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M120 500 Q200 460 280 500" stroke="#FFA000" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M120 580 Q200 540 280 580" stroke="#FFA000" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <!-- Layer labels (small, secondary) -->
+  <text x="308" y="178" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L1: self-attn → add&amp;norm → ffn → add&amp;norm</text>
+  <text x="308" y="258" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L2</text>
+  <text x="308" y="338" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L3</text>
+  <text x="308" y="418" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L4</text>
+  <text x="308" y="498" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L5</text>
+  <text x="308" y="578" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L6</text>
+
+  <!-- Vertical flow line through encoder -->
+  <line x1="200" y1="140" x2="200" y2="600" stroke="#FFA000" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="4 6"/>
+
+  <!-- ====== MARIGOLD BRIDGE ====== -->
+  <!-- The bridge between two worlds -->
+  <path d="M496 340 C560 280, 640 280, 704 340" stroke="#FFA000" stroke-width="3" fill="none" filter="url(#tdf-glow)" stroke-linecap="round"/>
+
+  <!-- Animated petals flowing across the bridge -->
+  <circle r="3" fill="#FFA000" filter="url(#tdf-glow-sm)">
+    <animate attributeName="cx" values="496;536;576;616;656;704" dur="3s" begin="0s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="cy" values="340;300;280;280;300;340" dur="3s" begin="0s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;1;1;1;1;0" dur="3s" begin="0s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="2.5" fill="#FFD54F" filter="url(#tdf-glow-sm)">
+    <animate attributeName="cx" values="496;536;576;616;656;704" dur="3s" begin="1s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="cy" values="340;300;280;280;300;340" dur="3s" begin="1s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;1;1;1;1;0" dur="3s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="2" fill="#FF8F00" filter="url(#tdf-glow-sm)">
+    <animate attributeName="cx" values="496;536;576;616;656;704" dur="3s" begin="2s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="cy" values="340;300;280;280;300;340" dur="3s" begin="2s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;1;1;1;1;0" dur="3s" begin="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="600" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FFA000" font-style="italic">marigold bridge</text>
+  <text x="600" y="256" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">encoder output → decoder cross-attn</text>
+
+  <!-- ====== DECODER REGION (right world — cool purple) ====== -->
+  <rect x="704" y="88" width="432" height="536" rx="12" fill="url(#tdf-grad-purple)" stroke="#D81B60" stroke-width="1" stroke-opacity="0.3"/>
+  <text x="920" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#F48FB1" font-weight="bold">Decoder</text>
+  <text x="920" y="126" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">N=6 identical layers</text>
+
+  <!-- 6 decoder archways -->
+  <path d="M768 180 Q848 140 928 180" stroke="#D81B60" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M768 260 Q848 220 928 260" stroke="#D81B60" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M768 340 Q848 300 928 340" stroke="#D81B60" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M768 420 Q848 380 928 420" stroke="#D81B60" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M768 500 Q848 460 928 500" stroke="#D81B60" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M768 580 Q848 540 928 580" stroke="#D81B60" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <text x="956" y="178" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L1: masked-self-attn → cross-attn → ffn</text>
+  <text x="956" y="258" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L2</text>
+  <text x="956" y="338" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L3</text>
+  <text x="956" y="418" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L4</text>
+  <text x="956" y="498" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L5</text>
+  <text x="956" y="578" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#9E9E9E">L6</text>
+
+  <line x1="848" y1="140" x2="848" y2="600" stroke="#D81B60" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="4 6"/>
+
+  <!-- ====== MAIN SPIRIT ORB — unrolls through encoder ====== -->
+  <g id="tdf-encoder-orb">
+    <circle r="7" fill="#FFA000" filter="url(#tdf-glow)">
+      <animate attributeName="cx" values="200;200;200;200;200;200" dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear"/>
+      <animate attributeName="cy" values="600;520;440;360;280;180" dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear"/>
+      <!-- Color shift: starts amber, gets slightly more golden as it passes through -->
+      <animate attributeName="fill" values="#FFA000;#FFB300;#FFC107;#FFD54F;#FFE082;#FFF176" dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear"/>
+    </circle>
+  </g>
+
+  <!-- ====== SPIRIT ORB crosses bridge ====== -->
+  <circle r="7" fill="#FFE082" filter="url(#tdf-glow)">
+    <animate attributeName="cx" values="280;380;496;600;704;800;848" dur="5s" begin="4s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="cy" values="180;200;340;280;340;280;180" dur="5s" begin="4s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="fill" values="#FFE082;#FFD54F;#FFA000;#D81B60;#CE93D8;#BA68C8;#AB47BC" dur="5s" begin="4s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0.6;1;1;1;0.6;0.3" dur="5s" begin="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ====== SPIRIT ORB unrolls through decoder ====== -->
+  <circle r="7" fill="#AB47BC" filter="url(#tdf-glow)">
+    <animate attributeName="cx" values="848;848;848;848;848;848" dur="6s" begin="7s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="cy" values="180;260;340;420;500;580" dur="6s" begin="7s" repeatCount="indefinite" calcMode="linear"/>
+    <animate attributeName="fill" values="#AB47BC;#9C27B0;#8E24AA;#7B1FA2;#6A1B9A;#4A148C" dur="6s" begin="7s" repeatCount="indefinite" calcMode="linear"/>
+  </circle>
+
+  <!-- ====== EMBED + POS ENCODING (bottom of encoder) ====== -->
+  <rect x="136" y="608" width="128" height="24" rx="4" fill="#1A0A2E" stroke="#FFA000" stroke-width="1"/>
+  <text x="200" y="624" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#FFB74D">Embed + PosEnc</text>
+
+  <!-- ====== LINEAR + SOFTMAX (bottom of decoder) ====== -->
+  <rect x="784" y="608" width="128" height="24" rx="4" fill="#1A0A2E" stroke="#D81B60" stroke-width="1"/>
+  <text x="848" y="624" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#F48FB1">Linear + Softmax</text>
+
+  <!-- Input / Output labels -->
+  <text x="200" y="652" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#FFA000">Input Tokens</text>
+  <text x="848" y="652" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#F48FB1">Output Tokens</text>
+
+  <!-- ====== PARAMS BOX ====== -->
+  <rect x="496" y="440" width="208" height="160" rx="8" fill="#1A0A2E" stroke="#4A148C" stroke-width="1"/>
+  <text x="600" y="464" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#CE93D8" font-weight="bold">Base Model</text>
+  <text x="508" y="484" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">d_model = 512</text>
+  <text x="508" y="500" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">h = 8</text>
+  <text x="508" y="516" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">d_k = d_v = 64</text>
+  <text x="508" y="532" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">d_ff = 2048</text>
+  <text x="508" y="548" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">N = 6</text>
+  <text x="508" y="564" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">P_drop = 0.1</text>
+  <text x="508" y="580" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9E9E9E">~65M params</text>
+
+  <!-- ====== WEIGHT SHARING ====== -->
+  <rect x="496" y="616" width="208" height="32" rx="6" fill="#1A0A2E" stroke="#FFA000" stroke-width="1"/>
+  <text x="600" y="636" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FFB74D">Weight sharing: embed = pre-softmax</text>
+
+  <!-- Legend -->
+  <rect x="48" y="676" width="1184" height="28" rx="4" fill="#1A0A2E" stroke="#4A148C" stroke-width="1"/>
+  <circle cx="72" cy="690" r="5" fill="#FFA000"/>
+  <text x="84" y="694" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#E0E0E0">Token in encoder</text>
+  <circle cx="220" cy="690" r="5" fill="#D81B60"/>
+  <text x="232" y="694" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#E0E0E0">Token in decoder</text>
+  <line x1="360" y1="690" x2="400" y2="690" stroke="#FFA000" stroke-width="3"/>
+  <text x="412" y="694" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#E0E0E0">Marigold bridge (cross-attention)</text>
+  <path d="M640 690 Q660 676 680 690" stroke="#9E9E9E" stroke-width="1.5" fill="none"/>
+  <text x="692" y="694" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#E0E0E0">Layer archway</text>
+</svg>
